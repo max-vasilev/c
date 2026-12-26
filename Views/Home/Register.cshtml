@@ -1,0 +1,11 @@
+@model Client
+<h1>Регистрация</h1>
+<form method="post">
+    Логин <input asp-for="Login" placeholder="Латиница и цифры, от 6 знаков" required>
+    Пароль <input asp-for="Password" type="password" placeholder="От 8 знаков" required>
+    ФИО <input asp-for="Name" required>
+    Телефон <input asp-for="Phone" placeholder="8(999)123-45-67" required>
+    Почта <input asp-for="Email" type="email" required>
+    <button>Зарегистрироваться</button>
+</form>
+<a asp-action="Index">Уже есть аккаунт? Войти</a>

@@ -1,0 +1,12 @@
+body { max-width: 480px; margin: auto; padding: 18px; font: 16px system-ui; color: #172945; background: #f0f4fa }
+article, form { padding: 16px; background: white; border-radius: 16px; margin: 14px 0 }
+article form { padding: 0 }
+input, select, button { box-sizing: border-box; width: 100%; padding: 11px; font: inherit; margin: 5px 0 10px; border: 1px solid #ccd; border-radius: 9px }
+button { background: #204fc9; color: white; cursor: pointer }
+a, strong { color: #204fc9; margin-right: 12px }
+:focus { outline: 3px solid #81aeff }
+.validation-summary-errors { color: #ac1234 }
+img { width: 100%; border-radius: 10px }
+article { animation: show .4s; overflow-wrap: anywhere }
+b { color: #087354; animation: show .8s }
+@keyframes show { from { opacity: 0; background: #b7f4d0 } }

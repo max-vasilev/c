@@ -1,0 +1,30 @@
+@model Order
+<a asp-action="Orders">Мои заявки</a>
+<h1>Новая заявка</h1>
+<form method="get">
+    @Html.DropDownList("grade", new SelectList(new[] { "Эконом", "Комфорт", "Бизнес" }), "Все классы")
+    @Html.DropDownList("body", new SelectList(new[] { "Седан", "Хэтчбек", "Кроссовер", "Минивэн" }), "Все кузова")
+    <button>Подобрать</button>
+</form>
+
+@if (ViewBag.Cars.Count == 0)
+{
+    <p>Нет свободных машин. <a asp-action="Create">Сбросить фильтры</a></p>
+}
+else
+{
+    <form method="post" asp-action="Create">
+        Автомобиль
+        <select asp-for="CarId">
+            @foreach (Car car in ViewBag.Cars)
+            {
+                <option value="@car.Id">@car.Name · @car.Grade · @car.Body</option>
+            }
+        </select>
+        Начало аренды <input asp-for="Start" type="datetime-local" required>
+        Получение <select asp-for="Pickup"><option>Самовывоз</option><option>Доставка</option></select>
+        Адрес для доставки <input asp-for="Address">
+        Оплата <select asp-for="Payment"><option>При получении</option><option>СБП</option></select>
+        <button>Отправить</button>
+    </form>
+}

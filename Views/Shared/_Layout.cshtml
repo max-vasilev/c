@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>АвтоЗаказ</title>
+    <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+    <strong>АвтоЗаказ</strong>
+    <div asp-validation-summary="All"></div>
+    @RenderBody()
+    <script>
+        document.onsubmit = e => { if (e.submitter) e.submitter.textContent = "Загрузка…" }
+    </script>
+</body>
+</html>
